@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.belmsaadi_art.twa",
+    "sha256_cert_fingerprints": ["B1:F4:4B:D8:C8:AB:16:1D:2E:A1:F2:E0:01:23:FF:46:12:8C:9E:4D:99:96:DF:FA:8D:33:B5:E3:41:18:1D:D7"]
+  }
+}]
