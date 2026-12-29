@@ -229,6 +229,11 @@ addEventListener('online',sync);$('c-url').value=cfg.url||'';$('c-code').value=c
 $('cf').onsubmit=e=>{e.preventDefault();const u=$('c-url').value.trim(),c=$('c-code').value.trim();if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){cst('الرابط خاصو يبدا ب https://script.google.com ويسالي ب /exec');return}if(!c){cst('كتبي الكود اللي درتي فالسكريبت.');return}if(u!=cfg.url)for(const k in K)K[k].d=1;cfg={url:u,code:c};LS('cfg',cfg);LS('data',K);cst('كنربطو…');document.activeElement?.blur();sync()};
 if(!S.meta.p&&!LS('skip'))obOpen();
 window.appBack=()=>{if(O){if(O.i){O.i--;obDraw()}else{LS('skip',1);obEnd()}return true}if(hist.length){show(hist.pop(),true);return true}if(view!='day'){show('day',true);return true}return false};
+// APK: take a newer published page at once, no reinstall. Records stay in localStorage.
+const VER=3;let upB=false,upW=null;
+const upSwap=()=>{if(!upW||O||document.hidden||/INPUT/.test(document.activeElement?.tagName))return;const h=upW;upW=null;document.open();document.write(h);document.close()};
+async function upCheck(){if(upB||!/ProgrammeApp/.test(navigator.userAgent))return;if(upW)return upSwap();upB=true;try{const q='?t='+Date.now(),v=(await(await fetch('v.json'+q,{cache:'no-store'})).json()).v;if(v>VER){const h=await(await fetch('index.html'+q+v,{cache:'no-store'})).text();if(h.includes('const VER='+v+';')&&h.trim().endsWith('</html>')){upW=h;upSwap()}}}catch{}upB=false}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)upCheck()});document.addEventListener('focusout',()=>setTimeout(upSwap,800));upCheck();
 sync();try{navigator.storage?.persist?.()}catch{}
 if('serviceWorker'in navigator&&!/ProgrammeApp/.test(navigator.userAgent))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
